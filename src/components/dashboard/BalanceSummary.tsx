@@ -1,0 +1,6 @@
+import type { Balance, Wallet } from '../../types/dashboard'
+interface BalanceSummaryProps { totalBalance: Balance; wallets: Wallet[] }
+const formatBalance = ({ amount, currency }: Balance) => new Intl.NumberFormat('en-IE', { style: 'currency', currency }).format(amount)
+export function BalanceSummary({ totalBalance, wallets }: BalanceSummaryProps) {
+  return <div className="border border-[#dce5e3] bg-white p-6 sm:p-7"><div className="flex items-start justify-between"><div><p className="text-sm text-[#71807d]">Total balance</p><p className="mt-3 text-[40px] font-semibold tracking-[-0.045em] text-[#102f2d]">{formatBalance(totalBalance)}</p><p className="mt-1 text-xs text-[#87928f]">Across {wallets.length} accounts</p></div><button type="button" className="rounded-md border border-[#dce5e3] px-3 py-2 text-xs font-medium text-[#3e5d59] hover:bg-[#f5f8f7]">View accounts</button></div><div className="mt-8 flex flex-wrap gap-3"><button type="button" className="rounded-md bg-[#174b47] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#123d3a]">Send money</button><button type="button" className="rounded-md border border-[#cfdcd8] bg-white px-4 py-2.5 text-sm font-medium text-[#31524e] hover:bg-[#f5f8f7]">Add money</button></div></div>
+}

@@ -1,0 +1,6 @@
+import type { MonthlySummary as MonthlySummaryData } from '../../types/dashboard'
+interface MonthlySummaryProps { summary: MonthlySummaryData }
+const formatBalance = ({ amount, currency }: { amount: number; currency: string }) => new Intl.NumberFormat('en-IE', { style: 'currency', currency }).format(amount)
+export function MonthlySummary({ summary }: MonthlySummaryProps) {
+  return <div className="border border-[#dce5e3] bg-white p-6 sm:p-7"><div className="flex items-center justify-between"><p className="text-sm font-medium text-[#294542]">This month</p><span className="text-xs text-[#899694]">{summary.period}</span></div><div className="mt-7 grid grid-cols-2 gap-5"><div><p className="text-xs text-[#87928f]">Money in</p><p className="mt-2 text-lg font-semibold text-[#193d39]">{formatBalance(summary.moneyIn)}</p></div><div><p className="text-xs text-[#87928f]">Money out</p><p className="mt-2 text-lg font-semibold text-[#193d39]">{formatBalance(summary.moneyOut)}</p></div></div><div className="mt-7 border-t border-[#edf0ef] pt-4"><p className="text-xs text-[#87928f]">Available to spend</p><p className="mt-1 text-sm font-semibold text-[#3a7465]">{formatBalance(summary.availableToSpend)} <span className="font-normal text-[#87928f]">this month</span></p></div></div>
+}
