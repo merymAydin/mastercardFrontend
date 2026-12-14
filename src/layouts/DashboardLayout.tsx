@@ -1,7 +1,12 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import { APP_NAME, ROUTES } from '../utils/constants'
+import { getInitials } from '../utils/format'
 
 export function DashboardLayout() {
+  const { userEmail, logout } = useAuth()
+  const initials = getInitials(userEmail ?? 'OpenWallet')
+
   return (
     <div className="min-h-screen bg-[#f7f8f8]">
       <header className="border-b border-[#e4e8e7] bg-white">
@@ -10,14 +15,27 @@ export function DashboardLayout() {
             <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#123d3a] text-sm font-bold tracking-tight text-white">O</span>
             <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#102f2d]">{APP_NAME}</span>
           </NavLink>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <button className="hidden text-sm text-[#60706e] transition hover:text-[#102f2d] sm:block">Help centre</button>
-            <span className="h-5 w-px bg-[#e4e8e7]" aria-hidden="true" />
-            <button className="flex items-center gap-2 text-sm font-medium text-[#294542]">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#dce9e6] text-xs font-semibold text-[#1e5a53]">MW</span>
-              <span className="hidden sm:block">Meryem Walsh</span>
-              <span className="text-xs text-[#82908e]">⌄</span>
-            </button>
+            <span className="hidden h-5 w-px bg-[#e4e8e7] sm:block" aria-hidden="true" />
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#dce9e6] text-xs font-semibold text-[#1e5a53]">
+                {initials}
+              </span>
+              <span
+                className="hidden max-w-[180px] truncate text-sm font-medium text-[#294542] sm:block"
+                title={userEmail ?? undefined}
+              >
+                {userEmail ?? 'Account'}
+              </span>
+              <button
+                type="button"
+                onClick={logout}
+                className="rounded-md border border-[#dce5e3] px-3 py-1.5 text-xs font-medium text-[#3e5d59] transition hover:bg-[#f5f8f7]"
+              >
+                Log out
+              </button>
+            </div>
           </div>
         </div>
       </header>
