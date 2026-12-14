@@ -8,6 +8,7 @@ import { DepositModal } from '../../components/dashboard/DepositModal'
 import { WithdrawModal } from '../../components/dashboard/WithdrawModal'
 import { TransferModal } from '../../components/dashboard/TransferModal'
 import { AlertBanner } from '../../components/common/AlertBanner'
+import { AssistantDrawer } from '../../components/assistant/AssistantDrawer'
 import { useAuth } from '../../context/AuthContext'
 import { getBalances, getWallets } from '../../services/walletService'
 import { getTransactions } from '../../services/transactionService'
@@ -64,6 +65,7 @@ export function DashboardPage() {
   const [currency, setCurrency] = useState<Currency>('EUR')
   const [activeModal, setActiveModal] = useState<ModalKind>(null)
   const [banner, setBanner] = useState<BannerState | null>(null)
+  const [assistantOpen, setAssistantOpen] = useState(false)
   const [now] = useState(() => new Date())
 
   const walletsQuery = useQuery({ queryKey: ['wallets'], queryFn: getWallets })
@@ -203,6 +205,14 @@ export function DashboardPage() {
           ) : null}
           <button
             type="button"
+            onClick={() => setAssistantOpen(true)}
+            className="flex items-center gap-1.5 rounded-md bg-[#16856B] px-3 py-2 text-xs font-medium text-white transition hover:bg-[#0f6d57]"
+          >
+            <span aria-hidden="true">✦</span>
+            Ask Assistant
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveModal('create-wallet')}
             className="rounded-md border border-[#cfdcd8] bg-white px-3 py-2 text-xs font-medium text-[#31524e] transition hover:bg-[#f5f8f7]"
           >
@@ -338,6 +348,11 @@ export function DashboardPage() {
           }
         />
       ) : null}
+
+      <AssistantDrawer
+        open={assistantOpen}
+        onClose={() => setAssistantOpen(false)}
+      />
     </div>
   )
 }
